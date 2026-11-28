@@ -85,6 +85,33 @@ double fragmentacion_externa() {
     return 100.0 * (libres - hueco_mayor()) / libres;
 }
 
+// asignacion contigua: devuelve 0 si pudo, 1 si no queda espacio
+// y 2 si queda espacio pero no hay un hueco donde quepa seguido
+int asignar_contigua(Archivo &a) {
+    int necesarios = (a.tam_kb + bloque_kb - 1) / bloque_kb;
+    if (necesarios > bloques_libres()) {
+        return 1;
+    }
+
+    // se busca el primer hueco donde quepan
+    int seguidos = 0;
+    for (int i = 0; i < num_bloques; i++) {
+        if (disco[i] == 0) {
+            seguidos++;
+        } else {
+            seguidos = 0;
+        }
+        if (seguidos == necesarios) {
+            for (int j = i - necesarios + 1; j <= i; j++) {
+                disco[j] = a.numero;
+                a.bloques.push_back(j);
+            }
+            return 0;
+        }
+    }
+    return 2;
+}
+
 // muestra el error y termina el programa
 void error(string mensaje) {
     cout << "Dato invalido: " << mensaje << endl;
