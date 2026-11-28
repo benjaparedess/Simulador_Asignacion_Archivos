@@ -86,7 +86,7 @@ double fragmentacion_externa() {
 }
 
 // asignacion contigua: devuelve 0 si pudo, 1 si no queda espacio
-// y 2 si queda espacio pero no hay un hueco donde quepa seguido
+// y 2 si queda espacio, pero no hay un hueco donde quepa seguido
 int asignar_contigua(Archivo &a) {
     int necesarios = (a.tam_kb + bloque_kb - 1) / bloque_kb;
     if (necesarios > bloques_libres()) {
@@ -116,6 +116,24 @@ int asignar_contigua(Archivo &a) {
 int acceso_contigua(Archivo &a, int bloque_logico, int &bloque_fisico) {
     bloque_fisico = a.bloques[0] + bloque_logico;
     return 1;
+}
+
+// en cada bloque se pierden PUNTERO bytes para apuntar al bloque siguiente, y los bloques pueden estar en cualquier parte
+int asignar_enlazada(Archivo &a) {
+    int util = bloque_kb * 1024 - PUNTERO;
+    int necesarios = (a.tam_kb * 1024 + util - 1) / util;
+    if (necesarios > bloques_libres()) {
+        return 1;
+    }
+
+    // se toman los primeros bloques libres que aparezcan
+    for (int i = 0; i < num_bloques && (int)a.bloques.size() < necesarios; i++) {
+        if (disco[i] == 0) {
+            disco[i] = a.numero;
+            a.bloques.push_back(i);
+        }
+    }
+    return 0;
 }
 
 // muestra el error y termina el programa
