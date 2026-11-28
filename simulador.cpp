@@ -112,6 +112,12 @@ int asignar_contigua(Archivo &a) {
     return 2;
 }
 
+// en contigua el bloque se calcula directo, cuesta 1 acceso
+int acceso_contigua(Archivo &a, int bloque_logico, int &bloque_fisico) {
+    bloque_fisico = a.bloques[0] + bloque_logico;
+    return 1;
+}
+
 // muestra el error y termina el programa
 void error(string mensaje) {
     cout << "Dato invalido: " << mensaje << endl;
