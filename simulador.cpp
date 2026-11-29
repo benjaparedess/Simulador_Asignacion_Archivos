@@ -141,6 +141,37 @@ int acceso_enlazada(Archivo &a, int bloque_logico, int &bloque_fisico) {
     return bloque_logico + 1;
 }
 
+// cuántos punteros a datos pueden haber dentro de un bloque indice
+// (el último puntero queda para encadenar otro bloque indice)
+int punteros_por_indice() {
+    return bloque_kb * 1024 / PUNTERO - 1;
+}
+
+// acá van los bloques índice con los punteros a los bloques de datos
+int asignar_indexada(Archivo &a) {
+    int datos = (a.tam_kb + bloque_kb - 1) / bloque_kb;
+    int cant_indices = (datos + punteros_por_indice() - 1) / punteros_por_indice();
+    int total = datos + cant_indices;
+    if (total > bloques_libres()) {
+        return 1;
+    }
+
+    // primero van los bloques indice y después los de datos, en los primeros libres
+    int tomados = 0;
+    for (int i = 0; i < num_bloques && tomados < total; i++) {
+        if (disco[i] == 0) {
+            disco[i] = a.numero;
+            if (tomados < cant_indices) {
+                a.indices.push_back(i);
+            } else {
+                a.bloques.push_back(i);
+            }
+            tomados++;
+        }
+    }
+    return 0;
+}
+
 // muestra el error y termina el programa
 void error(string mensaje) {
     cout << "Dato invalido: " << mensaje << endl;
@@ -208,7 +239,7 @@ int main() {
     cout << "Archivos de " << min_kb << " a " << max_kb << " KB" << endl;
 
     // un ciclo por cada segundo de la simulacion
-    // por ahora termina a los 10 segundos, despues va a terminar cuando no haya espacio
+    // por ahora termina a los 10 segundos, después va a terminar cuando no haya espacio
     for (int seg = 1; seg <= 10; seg++) {
         usleep(SEGUNDO_US);
         if (seg % 2 == 0) {
