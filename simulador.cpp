@@ -135,6 +135,11 @@ int asignar_enlazada(Archivo &a) {
     }
     return 0;
 }
+// hay que recorrer la cadena desde el primer bloque: bloque_logico + 1 accesos
+int acceso_enlazada(Archivo &a, int bloque_logico, int &bloque_fisico) {
+    bloque_fisico = a.bloques[bloque_logico];
+    return bloque_logico + 1;
+}
 
 // muestra el error y termina el programa
 void error(string mensaje) {
