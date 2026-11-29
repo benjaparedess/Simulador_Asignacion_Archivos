@@ -172,6 +172,12 @@ int asignar_indexada(Archivo &a) {
     return 0;
 }
 
+// se leen los bloques índice que haga falta y después el bloque de datos
+int acceso_indexada(Archivo &a, int bloque_logico, int &bloque_fisico) {
+    bloque_fisico = a.bloques[bloque_logico];
+    return bloque_logico / punteros_por_indice() + 1 + 1;
+}
+
 // muestra el error y termina el programa
 void error(string mensaje) {
     cout << "Dato invalido: " << mensaje << endl;
