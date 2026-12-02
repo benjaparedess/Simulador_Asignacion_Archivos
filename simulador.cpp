@@ -365,6 +365,37 @@ void eliminar_archivo(int seg) {
     mostrar_fragmentacion();
 }
 
+
+
+// simula el acceso a una posicion al azar de un archivo al azar
+void acceder_archivo(int seg) {
+    int elegido = elegir_archivo();
+    if (elegido == -1) {
+        return;
+    }
+    Archivo &a = archivos[elegido];
+
+    // bytes de datos que guarda cada bloque (en enlazada el puntero ocupa lugar)
+    int util = bloque_kb * 1024;
+    if (modo == ENLAZADA) {
+        util = util - PUNTERO;
+    }
+    int pos_kb = rand() % a.tam_kb;
+    int bloque_logico = pos_kb * 1024 / util;
+
+    int fisico;
+    int accesos = acceso(a, bloque_logico, fisico);
+    total_accesos += accesos;
+    cant_accesos++;
+    cout << "[" << seg << " s] Acceso al archivo " << a.numero << ", posición " << pos_kb
+         << " KB: bloque lógico " << bloque_logico << ", bloque físico " << fisico
+         << ", accesos necesarios: " << accesos << endl;
+}
+
+
+
+
+
 int main() {
     leer_datos();
     iniciar_disco();
