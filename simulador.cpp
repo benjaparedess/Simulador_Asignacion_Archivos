@@ -232,6 +232,28 @@ void leer_datos() {
 }
 
 
+// muestra una lista de bloques juntando los que van seguidos (3-7, 10, 12-13)
+void mostrar_bloques(vector<int> &lista) {
+    int n = lista.size();
+    int i = 0;
+    while (i < n) {
+        int j = i;
+        while (j + 1 < n && lista[j + 1] == lista[j] + 1) {
+            j++;
+        }
+        if (j > i) {
+            cout << lista[i] << "-" << lista[j];
+        } else {
+            cout << lista[i];
+        }
+        if (j + 1 < n) {
+            cout << ", ";
+        }
+        i = j + 1;
+    }
+}
+
+
 // crea un archivo de tamaño aleatorio dentro del rango
 void crear_archivo(int seg) {
     Archivo a;
