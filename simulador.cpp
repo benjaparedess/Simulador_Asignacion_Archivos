@@ -253,6 +253,16 @@ void mostrar_bloques(vector<int> &lista) {
     }
 }
 
+// muestra frag  externa y guarda la mas alta
+void mostrar_fragmentacion() {
+    double frag = fragmentacion_externa();
+    if (frag > frag_max) {
+        frag_max = frag;
+    }
+    cout << "    Fragmentación externa: " << frag << "% (bloques libres: " << bloques_libres()
+         << ", hueco mayor: " << hueco_mayor() << ")" << endl;
+}
+
 
 // crea un archivo de tamaño aleatorio dentro del rango
 void crear_archivo(int seg) {
