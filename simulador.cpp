@@ -263,6 +263,23 @@ void mostrar_fragmentacion() {
          << ", hueco mayor: " << hueco_mayor() << ")" << endl;
 }
 
+// deja libres todos los bloques del archivo datos e indices...
+void liberar_archivo(Archivo &a) {
+    for (size_t i = 0; i < a.bloques.size(); i++) {
+        disco[a.bloques[i]] = 0;
+    }
+    for (size_t i = 0; i < a.indices.size(); i++) {
+        disco[a.indices[i]] = 0;
+    }
+    a.bloques.clear();
+    a.indices.clear();
+    a.existe = 0;
+}
+
+
+
+
+
 
 // crea un archivo de tamaño aleatorio dentro del rango
 void crear_archivo(int seg) {
