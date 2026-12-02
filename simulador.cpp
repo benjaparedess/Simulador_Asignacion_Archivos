@@ -299,12 +299,6 @@ int acceso(Archivo &a, int bloque_logico, int &bloque_fisico) {
 }
 
 
-
-
-
-
-
-
 // crea un archivo de tamaño aleatorio dentro del rango y le asigna sus bloques
 // devuelve lo mismo que asignar: 0 si se pudo, 1 sin espacio, 2 sin hueco seguido
 int crear_archivo(int seg) {
@@ -335,8 +329,6 @@ int crear_archivo(int seg) {
 }
 
 
-
-
 // elige al azar un archivo que siga en el disco, devuelve -1 si no hay ninguno
 int elegir_archivo() {
     vector<int> existentes;
@@ -365,8 +357,6 @@ void eliminar_archivo(int seg) {
     mostrar_fragmentacion();
 }
 
-
-
 // simula el acceso a una posicion al azar de un archivo al azar
 void acceder_archivo(int seg) {
     int elegido = elegir_archivo();
@@ -392,9 +382,6 @@ void acceder_archivo(int seg) {
          << ", accesos necesarios: " << accesos << endl;
 }
 
-
-
-
 void mostrar_estadisticas() {
     int ocupados = num_bloques - bloques_libres();
     cout << endl << "---- Estadísticas ----" << endl;
@@ -414,22 +401,38 @@ void mostrar_estadisticas() {
 }
 
 
-
 int main() {
     leer_datos();
     iniciar_disco();
     srand(time(NULL));
+    cout << fixed << setprecision(2);
 
-    cout << "Disco de " << disco_mb << " MB con bloques de " << bloque_kb << " KB" << endl;
+    cout << "Disco de " << disco_mb << " MB con bloques de " << bloque_kb << " KB ("
+         << num_bloques << " bloques)" << endl;
     cout << "Archivos de " << min_kb << " a " << max_kb << " KB" << endl;
 
     // un ciclo por cada segundo de la simulacion
-    // por ahora termina a los 10 segundos, después va a terminar cuando no haya espacio
-    for (int seg = 1; seg <= 10; seg++) {
+    for (int seg = 1; ; seg++) {
         usleep(SEGUNDO_US);
         if (seg % 2 == 0) {
-            crear_archivo(seg);
+            int resultado = crear_archivo(seg);
+            if (resultado == 1) {
+                cout << "Se termina la simulación: no queda espacio en el disco" << endl;
+                break;
+            }
+            if (resultado == 2) {
+                cout << "Se termina la simulación: queda espacio pero está fragmentado, "
+                     << "no hay un hueco donde quepa el archivo" << endl;
+                break;
+            }
+        }
+        // pasados los primeros 30 segundos, cada 5 segundos
+        if (seg >= 30 && seg % 5 == 0) {
+            eliminar_archivo(seg);
+            acceder_archivo(seg);
         }
     }
+
+    mostrar_estadisticas();
     return 0;
 }
