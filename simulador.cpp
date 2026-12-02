@@ -305,14 +305,33 @@ int acceso(Archivo &a, int bloque_logico, int &bloque_fisico) {
 
 
 
-// crea un archivo de tamaño aleatorio dentro del rango
-void crear_archivo(int seg) {
+// crea un archivo de tamaño aleatorio dentro del rango y le asigna sus bloques
+// devuelve lo mismo que asignar: 0 si se pudo, 1 sin espacio, 2 sin hueco seguido
+int crear_archivo(int seg) {
     Archivo a;
     a.numero = archivos.size() + 1;
     a.tam_kb = min_kb + rand() % (max_kb - min_kb + 1);
     a.existe = 1;
     archivos.push_back(a);
-    cout << "[" << seg << " s] Se crea el archivo " << a.numero << " de " << a.tam_kb << " KB" << endl;
+
+    int resultado = asignar(archivos.back());
+    if (resultado != 0) {
+        archivos.pop_back();
+        cout << "[" << seg << " s] No se pudo guardar un archivo de " << a.tam_kb << " KB" << endl;
+        return resultado;
+    }
+
+    Archivo &nuevo = archivos.back();
+    cout << "[" << seg << " s] Se crea el archivo " << nuevo.numero << " de " << nuevo.tam_kb
+         << " KB, bloques: ";
+    mostrar_bloques(nuevo.bloques);
+    if (nuevo.indices.size() > 0) {
+        cout << " | bloques indice: ";
+        mostrar_bloques(nuevo.indices);
+    }
+    cout << endl;
+    mostrar_fragmentacion();
+    return 0;
 }
 
 int main() {
