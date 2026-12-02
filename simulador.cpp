@@ -334,6 +334,37 @@ int crear_archivo(int seg) {
     return 0;
 }
 
+
+
+
+// elige al azar un archivo que siga en el disco, devuelve -1 si no hay ninguno
+int elegir_archivo() {
+    vector<int> existentes;
+    for (size_t i = 0; i < archivos.size(); i++) {
+        if (archivos[i].existe) {
+            existentes.push_back(i);
+        }
+    }
+    if (existentes.size() == 0) {
+        return -1;
+    }
+    return existentes[rand() % existentes.size()];
+}
+
+void eliminar_archivo(int seg) {
+    int elegido = elegir_archivo();
+    if (elegido == -1) {
+        return;
+    }
+    Archivo &a = archivos[elegido];
+    int cant = a.bloques.size() + a.indices.size();
+    liberar_archivo(a);
+    eliminados++;
+    cout << "[" << seg << " s] Se elimina el archivo " << a.numero << " (" << cant
+         << " bloques liberados)" << endl;
+    mostrar_fragmentacion();
+}
+
 int main() {
     leer_datos();
     iniciar_disco();
