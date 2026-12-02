@@ -395,6 +395,25 @@ void acceder_archivo(int seg) {
 
 
 
+void mostrar_estadisticas() {
+    int ocupados = num_bloques - bloques_libres();
+    cout << endl << "---- Estadísticas ----" << endl;
+    cout << "Utilización del disco: " << 100.0 * ocupados / num_bloques << "% ("
+         << ocupados << " de " << num_bloques << " bloques)" << endl;
+    cout << "Archivos creados: " << archivos.size() << endl;
+    cout << "Archivos eliminados: " << eliminados << endl;
+    cout << "Fragmentación externa final: " << fragmentacion_externa()
+         << "% (la más alta fue " << frag_max << "%)" << endl;
+    if (cant_accesos > 0) {
+        cout << "Promedio de accesos para localizar un bloque: "
+             << (double)total_accesos / cant_accesos << " (en " << cant_accesos
+             << " accesos simulados)" << endl;
+    } else {
+        cout << "No se simuló ningún acceso" << endl;
+    }
+}
+
+
 
 int main() {
     leer_datos();
