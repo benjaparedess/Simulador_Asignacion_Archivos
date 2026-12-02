@@ -11,9 +11,9 @@ using namespace std;
 #define PUNTERO 4
 
 
-//un segundo de simulacion en ms
-//se puede modificar
-
+// un segundo de la simulacion, en microsegundos (usleep recibe microsegundos)
+// 1000000 es un segundo real, que es lo que pide el enunciado (2s, 5s y 30s)
+// para probar mas rapido se puede bajar a 100000
 #define SEGUNDO_US 1000000
 
 // los tres mecanismos
