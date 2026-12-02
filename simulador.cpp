@@ -4,6 +4,7 @@
 #include <cstdlib>
 #include <ctime>
 #include <unistd.h>
+#include <iomanip>
 using namespace std;
 
 // cuanto ocupa un puntero a un bloque (en bytes)
@@ -41,6 +42,11 @@ struct Archivo {
 };
 
 vector<Archivo> archivos;
+// para las estadisticas del final
+int eliminados = 0;
+int total_accesos = 0;
+int cant_accesos = 0;
+double frag_max = 0;
 
 // arma el disco con todos los bloques libres
 void iniciar_disco() {
