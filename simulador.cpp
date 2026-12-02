@@ -276,6 +276,30 @@ void liberar_archivo(Archivo &a) {
     a.existe = 0;
 }
 
+// asigna los bloques con el mecanismo que se eligio
+int asignar(Archivo &a) {
+    if (modo == CONTIGUA) {
+        return asignar_contigua(a);
+    }
+    if (modo == ENLAZADA) {
+        return asignar_enlazada(a);
+    }
+    return asignar_indexada(a);
+}
+
+// busca el bloque fisico de un bloque logico con el mecanismo que se eligio
+int acceso(Archivo &a, int bloque_logico, int &bloque_fisico) {
+    if (modo == CONTIGUA) {
+        return acceso_contigua(a, bloque_logico, bloque_fisico);
+    }
+    if (modo == ENLAZADA) {
+        return acceso_enlazada(a, bloque_logico, bloque_fisico);
+    }
+    return acceso_indexada(a, bloque_logico, bloque_fisico);
+}
+
+
+
 
 
 
